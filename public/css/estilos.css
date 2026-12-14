@@ -1,0 +1,63 @@
+/* Estilos propios de Red Voluntaria Huancayo.
+   Se usa texto de 17px y botones grandes para que la aplicación sea cómoda
+   para personas con poca experiencia tecnológica. */
+
+:root {
+    --rv-principal: #1f6f5c;
+    --rv-principal-oscuro: #17574a;
+    --rv-acento: #f2a541;
+}
+
+body {
+    font-size: 1.0625rem;
+    background: #f7f8f6;
+}
+
+.bg-rv { background-color: var(--rv-principal) !important; }
+.text-rv { color: var(--rv-principal) !important; }
+
+.btn-rv {
+    background-color: var(--rv-principal);
+    border-color: var(--rv-principal);
+    color: #fff;
+}
+.btn-rv:hover, .btn-rv:focus {
+    background-color: var(--rv-principal-oscuro);
+    border-color: var(--rv-principal-oscuro);
+    color: #fff;
+}
+
+.portada {
+    background: linear-gradient(135deg, var(--rv-principal) 0%, #2d8a72 100%);
+    color: #fff;
+    border-radius: 1rem;
+}
+
+.indicador {
+    border: 0;
+    border-left: 4px solid var(--rv-acento);
+}
+.indicador .numero { font-size: 2rem; font-weight: 700; color: var(--rv-principal); }
+
+.tarjeta-actividad { transition: transform .15s ease, box-shadow .15s ease; }
+.tarjeta-actividad:hover { transform: translateY(-3px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.08); }
+
+.icono-categoria {
+    width: 2.5rem; height: 2.5rem;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    background: #e6f2ee; color: var(--rv-principal);
+}
+
+/* Enfoque visible para navegación con teclado (accesibilidad) */
+a:focus-visible, button:focus-visible, .form-control:focus, .form-select:focus {
+    outline: 3px solid var(--rv-acento);
+    outline-offset: 2px;
+}
+
+/* Constancia imprimible */
+@media print {
+    nav, footer, .no-imprimir { display: none !important; }
+    body { background: #fff; }
+    .constancia { border: 2px solid var(--rv-principal) !important; }
+}
